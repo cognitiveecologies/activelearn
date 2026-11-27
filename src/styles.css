@@ -1,0 +1,525 @@
+/*
+ * One stylesheet. Tokens at the top are the swap point for a theme pack;
+ * everything below is flat, BEM-ish class names.
+ *
+ * There is deliberately no class in here for a streak, a due count, or a
+ * progress bar. The drill screen is never told enough to draw one, and this
+ * file gives it nowhere to put one if it were.
+ */
+
+:root {
+  --bg: #15130f;
+  --panel: #1e1b16;
+  --panel-raised: #272219;
+  --border: #37301f;
+  --border-bright: #4a4029;
+
+  --ink: #f0e9dc;
+  --ink-dim: #a99c85;
+  --ink-faint: #756a58;
+
+  /* Every app in the family owns one accent hue. This one is clay. */
+  --accent: #c08268;
+  --accent-dim: #8a5b47;
+  --accent-soft: #2e211a;
+
+  --good: #7f9a68;
+  --almost: #cfa44e;
+  --bad: #b5654f;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 4px 16px rgba(0, 0, 0, 0.22);
+  --measure: 38rem;
+
+  --font: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace;
+
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -0.01em; }
+h1 { font-size: 24px; }
+h2 { font-size: 17px; }
+h3 { font-size: 15px; }
+p { margin: 0 0 0.8em; }
+a { color: var(--accent); }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+/* ---------------------------------------------------------------- *
+ * Shell
+ * ---------------------------------------------------------------- */
+
+.page { display: flex; flex-direction: column; min-height: 100%; }
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in oklab, var(--bg) 88%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.nav__brand {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-right: auto;
+  color: var(--ink);
+  text-decoration: none;
+}
+.nav__brand span { color: var(--accent); }
+
+.nav__link {
+  color: var(--ink-dim);
+  text-decoration: none;
+  font-size: 14px;
+  padding: 4px 2px;
+  border-bottom: 2px solid transparent;
+}
+.nav__link:hover { color: var(--ink); }
+.nav__link.is-active { color: var(--ink); border-bottom-color: var(--accent); }
+
+.body { flex: 1; padding: 28px 20px 80px; }
+.column { max-width: var(--measure); margin: 0 auto; }
+.column--wide { max-width: 60rem; }
+
+.stack { display: flex; flex-direction: column; gap: 16px; }
+.row { display: flex; align-items: center; gap: 10px; }
+.row--between { justify-content: space-between; }
+.row--wrap { flex-wrap: wrap; }
+.spacer { flex: 1; }
+
+.eyebrow {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+  font-weight: 600;
+}
+
+.dim { color: var(--ink-dim); }
+.faint { color: var(--ink-faint); }
+.small { font-size: 13px; }
+
+/* ---------------------------------------------------------------- *
+ * Surfaces
+ * ---------------------------------------------------------------- */
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+.card--flat { box-shadow: none; }
+.card--link { cursor: pointer; text-align: left; width: 100%; font: inherit; color: inherit; }
+.card--link:hover { border-color: var(--border-bright); background: var(--panel-raised); }
+
+.empty {
+  text-align: center;
+  padding: 48px 20px;
+  color: var(--ink-dim);
+}
+.empty h2 { margin-bottom: 8px; color: var(--ink); }
+
+.notice {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 14px;
+}
+.notice--bad { border-left-color: var(--bad); background: rgba(181, 101, 79, 0.12); }
+
+/* ---------------------------------------------------------------- *
+ * Controls
+ * ---------------------------------------------------------------- */
+
+.button {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-bright);
+  background: var(--panel-raised);
+  color: var(--ink);
+  cursor: pointer;
+}
+.button:hover { border-color: var(--accent-dim); }
+.button:disabled { opacity: 0.45; cursor: default; }
+.button:disabled:hover { border-color: var(--border-bright); }
+
+.button--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1a1209;
+  font-weight: 600;
+}
+.button--primary:hover { background: color-mix(in oklab, var(--accent) 88%, white); }
+
+.button--quiet { background: transparent; border-color: transparent; color: var(--ink-dim); }
+.button--quiet:hover { color: var(--ink); border-color: var(--border); }
+
+.button--danger { color: var(--bad); }
+
+.input, .select, .textarea {
+  font: inherit;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-bright);
+  background: var(--bg);
+  color: var(--ink);
+}
+.textarea { min-height: 140px; resize: vertical; font-family: var(--font-mono); font-size: 13px; }
+.input:focus, .select:focus, .textarea:focus { border-color: var(--accent); outline: none; }
+
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field label { font-size: 13px; color: var(--ink-dim); }
+
+.check { display: flex; align-items: center; gap: 9px; font-size: 14px; cursor: pointer; }
+.check input { width: 16px; height: 16px; accent-color: var(--accent); }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-bright);
+  color: var(--ink-dim);
+  background: var(--panel-raised);
+}
+.chip--accent { color: var(--accent); border-color: var(--accent-dim); }
+
+/* ---------------------------------------------------------------- *
+ * The ladder, shown as four rungs
+ * ---------------------------------------------------------------- */
+
+.ladder { display: flex; gap: 3px; align-items: flex-end; height: 14px; }
+.ladder__rung {
+  width: 6px;
+  border-radius: 1px;
+  background: var(--border-bright);
+}
+.ladder__rung:nth-child(1) { height: 5px; }
+.ladder__rung:nth-child(2) { height: 8px; }
+.ladder__rung:nth-child(3) { height: 11px; }
+.ladder__rung:nth-child(4) { height: 14px; }
+.ladder__rung.is-on { background: var(--accent); }
+
+/* ---------------------------------------------------------------- *
+ * Drill
+ *
+ * The layout must not move when feedback appears: a card that resizes on
+ * every answer costs more attention than the answer does.
+ * ---------------------------------------------------------------- */
+
+.drill { max-width: 32rem; margin: 6vh auto 0; }
+
+.drill__prompt {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  line-height: 1.25;
+  text-align: center;
+  margin-bottom: 6px;
+  overflow-wrap: break-word;
+}
+
+.drill__meta { text-align: center; min-height: 20px; margin-bottom: 26px; }
+
+.drill__hint {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.14em;
+  color: var(--ink-faint);
+  text-align: center;
+  margin-bottom: 12px;
+  min-height: 26px;
+}
+
+.drill__answer {
+  font-size: 22px;
+  text-align: center;
+  padding: 13px 16px;
+  font-family: var(--font-serif);
+}
+.drill__answer[dir='rtl'] { text-align: center; }
+.drill__answer.is-correct { border-color: var(--good); }
+.drill__answer.is-almost { border-color: var(--almost); }
+.drill__answer.is-wrong { border-color: var(--bad); }
+
+.drill__choices { display: grid; gap: 9px; }
+
+.choice {
+  font: inherit;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  text-align: center;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-bright);
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+}
+.choice:hover { border-color: var(--accent-dim); background: var(--panel-raised); }
+.choice.is-correct { border-color: var(--good); background: rgba(127, 154, 104, 0.14); }
+.choice.is-wrong { border-color: var(--bad); background: rgba(181, 101, 79, 0.14); }
+
+/* Fixed height so a verdict appearing never shifts the input above it. */
+.drill__feedback {
+  min-height: 76px;
+  margin-top: 14px;
+  text-align: center;
+}
+
+.verdict { font-size: 15px; font-weight: 600; }
+.verdict--correct { color: var(--good); }
+.verdict--almost { color: var(--almost); }
+.verdict--wrong { color: var(--bad); }
+.verdict--skip { color: var(--ink-faint); }
+.verdict--revealed { color: var(--bad); }
+
+.reveal { font-family: var(--font-serif); font-size: 21px; margin-top: 3px; }
+.reveal__gap { color: var(--almost); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Arabic gets a script font and tall lines so harakat above and below the letters are not clipped (as in Harf). */
+.choice--ar, .reveal--ar, .drill__answer[dir='rtl'] { font-family: 'SF Arabic', 'Geeza Pro', 'Al Nile', 'Noto Naskh Arabic', serif; }
+.choice--ar { font-size: 28px; line-height: 1.9; padding-top: 8px; padding-bottom: 10px; }
+.choice--ar .translit { line-height: 1.3; font-family: var(--font-ui, system-ui); }
+.reveal--ar { font-size: 30px; line-height: 1.9; }
+.drill__answer[dir='rtl'] { font-size: 28px; line-height: 1.8; }
+.translit { display: block; font-family: var(--font-sans, inherit); font-size: 12px; color: var(--ink-dim); margin-top: 3px; letter-spacing: 0.02em; }
+.translit--reveal { text-align: center; margin-top: 2px; }
+.drill__note { font-size: 13px; color: var(--ink-dim); margin-top: 5px; font-style: italic; }
+
+.drill__actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 22px;
+}
+
+/* ---------------------------------------------------------------- *
+ * Lists
+ * ---------------------------------------------------------------- */
+
+.list { display: flex; flex-direction: column; gap: 9px; }
+
+.item-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+}
+.item-row__main { flex: 1; min-width: 0; }
+.item-row__term { font-family: var(--font-serif); font-size: 16px; }
+.item-row__gloss { font-size: 13px; color: var(--ink-dim); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+
+table.data { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.data th {
+  text-align: left;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+  font-weight: 600;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+}
+table.data td { padding: 8px 10px; border-bottom: 1px solid var(--border); }
+table.data tr:last-child td { border-bottom: none; }
+
+/* ---------------------------------------------------------------- *
+ * Trends — the one place a number is allowed to be a number
+ * ---------------------------------------------------------------- */
+
+.bar { display: block; height: 8px; border-radius: 4px; background: var(--border); overflow: hidden; }
+/* Block, not the default inline: an inline span ignores height and width, and
+   the fill silently collapsed to nothing wherever it was written as a span. */
+.bar__fill { display: block; height: 100%; background: var(--accent); }
+.bar__fill--good { background: var(--good); }
+
+.stat { display: flex; flex-direction: column; gap: 2px; }
+.stat__value { font-size: 21px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.stat__label { font-size: 12px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.06em; }
+
+.spark { display: flex; align-items: flex-end; gap: 3px; height: 44px; }
+.spark__bar { flex: 1; background: var(--accent-dim); border-radius: 2px 2px 0 0; min-height: 2px; }
+
+/* ---------------------------------------------------------------- *
+ * Modal
+ * ---------------------------------------------------------------- */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  padding: 20px;
+}
+.modal {
+  background: var(--panel);
+  border: 1px solid var(--border-bright);
+  border-radius: var(--radius);
+  padding: 22px;
+  width: min(560px, 100%);
+  max-height: 86vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow);
+}
+.modal__title { margin-bottom: 14px; }
+.modal-row { margin-bottom: 14px; }
+.modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+
+@media (max-width: 600px) {
+  .body { padding: 20px 16px 60px; }
+  .drill { margin-top: 2vh; }
+  .drill__prompt { font-size: 25px; }
+  .nav { gap: 13px; padding: 10px 16px; }
+}
+
+/* ---------------------------------------------------------------- *
+ * Import
+ * ---------------------------------------------------------------- */
+
+.dropzone {
+  text-align: center;
+  padding: 32px 20px;
+  border-style: dashed;
+  border-color: var(--border-bright);
+}
+.dropzone.is-dragging { border-color: var(--accent); background: var(--accent-soft); }
+
+/* A short-answer candidate or drill item: question, model answer, key points. */
+.points { margin: 4px 0 0; padding-left: 18px; font-size: 13px; color: var(--ink-dim); }
+.points li { margin: 1px 0; }
+.points--covered li::marker { content: '✓  '; color: var(--good); }
+.points--missing li::marker { content: '○  '; color: var(--almost); }
+
+.importance { letter-spacing: 1px; font-size: 11px; color: var(--accent); white-space: nowrap; }
+
+.lesson-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 18px 0 6px;
+}
+
+/* Short-answer questions: sentences, not a word. */
+.drill__answer--long {
+  font-size: 17px;
+  text-align: left;
+  min-height: 130px;
+  line-height: 1.5;
+  font-family: var(--font-serif);
+}
+.drill__feedback--long { text-align: left; }
+
+/* ---------------------------------------------------------------- *
+ * Testing Centre — level exams. Test mode: clocks and marks belong here.
+ * ---------------------------------------------------------------- */
+
+.linkish { font: inherit; background: none; border: none; padding: 0; color: var(--accent); cursor: pointer; }
+.linkish:hover { text-decoration: underline; }
+
+.level-rail { display: flex; gap: 4px; }
+.level-rail__step {
+  font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums;
+  padding: 3px 9px; border-radius: 999px;
+  border: 1px solid var(--border); color: var(--ink-faint);
+}
+.level-rail__step.is-passed { background: rgba(127, 154, 104, 0.16); border-color: var(--good); color: var(--good); }
+.level-rail__step.is-next { border-color: var(--accent); color: var(--accent); }
+
+.centre-pair { display: grid; grid-template-columns: 1.4fr 1fr; gap: 22px; }
+.centre-pair > * + * { border-left: 1px solid var(--border); padding-left: 22px; }
+@media (max-width: 720px) {
+  .centre-pair { grid-template-columns: 1fr; }
+  .centre-pair > * + * { border-left: none; padding-left: 0; border-top: 1px solid var(--border); padding-top: 16px; }
+}
+
+.exam__head {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+  position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 8px 0 10px;
+  border-bottom: 1px solid var(--border);
+}
+.exam__clock { font-family: var(--font-mono); font-size: 20px; font-variant-numeric: tabular-nums; color: var(--ink-dim); white-space: nowrap; }
+.exam__clock.is-over { color: var(--bad); }
+
+.exam__rubric { font-family: var(--font-serif); font-size: 17px; margin: 4px 0 2px; }
+.exam__prompt { font-family: var(--font-serif); font-size: 17px; line-height: 1.55; margin: 0; white-space: pre-wrap; }
+.exam__doc {
+  font-family: var(--font-serif); font-size: 17px; line-height: 1.6; white-space: pre-wrap;
+  background: var(--panel-raised); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 16px;
+}
+.exam__doc[dir='rtl'], .exam__q[dir='rtl'], .exam__option[dir='rtl'], .exam__prompt[dir='rtl'], .exam__rubric[dir='rtl'], .exam__examiner[dir='rtl'] {
+  font-family: 'SF Arabic', 'Geeza Pro', 'Al Nile', 'Noto Naskh Arabic', serif; font-size: 21px; line-height: 1.9;
+}
+.exam__doc-label { font-family: var(--font); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-faint); margin-bottom: 6px; }
+
+.exam__item { display: flex; flex-direction: column; gap: 8px; }
+.exam__q { font-size: 16px; line-height: 1.5; white-space: pre-wrap; }
+.exam__n { display: inline-block; min-width: 1.6em; color: var(--ink-faint); font-variant-numeric: tabular-nums; font-size: 13px; }
+.exam__options { display: flex; flex-direction: column; gap: 6px; }
+.exam__option {
+  font: inherit; font-size: 15px; text-align: start; padding: 9px 12px; cursor: pointer;
+  border-radius: var(--radius-sm); border: 1px solid var(--border-bright); background: var(--panel); color: var(--ink);
+}
+.exam__option:hover { border-color: var(--accent-dim); background: var(--panel-raised); }
+.exam__option.is-chosen { border-color: var(--accent); background: var(--accent-soft); }
+
+.exam__writing { min-height: 260px; font-family: var(--font-serif); font-size: 17px; line-height: 1.6; }
+.exam__spoken { min-height: 84px; font-family: var(--font-serif); font-size: 16px; line-height: 1.5; }
+.exam__writing[dir='rtl'], .exam__spoken[dir='rtl'], .exam .input[dir='rtl'] { font-family: 'SF Arabic', 'Geeza Pro', serif; font-size: 21px; line-height: 1.9; }
+.exam__turn { display: flex; flex-direction: column; gap: 8px; }
+.exam__examiner { font-family: var(--font-serif); font-size: 17px; line-height: 1.5; border-left: 3px solid var(--accent-dim); padding-left: 12px; white-space: pre-wrap; }
+[dir='rtl'].exam__examiner { border-left: none; border-right: 3px solid var(--accent-dim); padding-left: 0; padding-right: 12px; }
+.exam__recording { display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--border-bright); border-radius: var(--radius-sm); padding: 12px 14px; background: var(--panel-raised); }
+
+.result__headline { font-size: 26px; font-weight: 600; }
+.result__summary { display: flex; justify-content: space-between; gap: 12px; cursor: pointer; font-weight: 600; }
