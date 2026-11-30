@@ -3,8 +3,8 @@
 Active Learn is a spaced-repetition app built around active recall. Every new
 item starts as multiple choice and climbs a ladder of shrinking hints until you
 have to type the answer from nothing. It works for vocabulary in several
-languages and for closed facts (a name, a date, a term), and with Claude it can
-read a document or pasted notes and draft the questions for you. There are no
+languages and for closed facts (a name, a date, a term), and it can read a
+document or pasted notes and draft the questions for you. There are no
 streaks, no due counts and no backlog: a session is a time budget, and what
 does not fit is not today's problem.
 
@@ -28,11 +28,11 @@ does not fit is not today's problem.
 - **Language-aware grading**: accent tolerance (or strict accents), aliases,
   gender and article handling for French, Spanish, Italian, Portuguese and
   German, Irish initial mutations, right-to-left Arabic answers.
-- **Open-answer judging on meaning** with Claude, for decks whose answers are
-  phrases in your own words, falling back to exact comparison without it.
+- **Open-answer judging on meaning**, for decks whose answers are phrases in
+  your own words, falling back to exact comparison without an AI model.
 - **Testing Centre**: CEFR-style level exams and placement tests for French,
-  Spanish, Irish, Welsh and Arabic, written fresh by Claude to the shape of the
-  real exam and marked against its pass rule.
+  Spanish, Irish, Welsh and Arabic, written fresh to the shape of the real exam
+  and marked against its pass rule.
 - **Trends**: recall time, accuracy by rung and retention, without a score
   attached to the drill itself.
 - **An optional class-app integration** (off by default): if you run a
@@ -63,14 +63,14 @@ The data in the screenshots is the invented sample from `npm run seed`.
 - **Skips are missing data.** Skipping an item pushes it out of the session
   without recording a lapse, and repeated skips drop it to multiple choice,
   which is always answerable.
-- **Triage is the only door in.** CSV rows, Claude's drafts and document
+- **Triage is the only door in.** CSV rows, drafted questions and document
   extractions all wait as candidates until kept, so a bad extraction costs a
   click, not months of scheduling.
 - **Documents are read in stages**: each chunk is indexed, one synthesis call
   proposes a domain, deck and lessons, you confirm or change them at a
   checkpoint, and only then are questions drafted. Jobs survive a restart and
   resume where they stopped.
-- **Claude calls are cheap by design.** Answer judging uses a small, fast
+- **AI calls are cheap by design.** Answer judging uses a small, fast
   model; every call is logged in a `runs` table with the credential that
   served it.
 - **Storage** is a single SQLite file (Node's built-in `node:sqlite`), with
@@ -97,9 +97,9 @@ from the API port instead.
 Data lives in `./data/activelearn.db` (gitignored). Set `ACTIVELEARN_DB` to
 put it elsewhere. `npm run seed` only runs on an empty database.
 
-### Claude
+### AI features
 
-Everything except the Claude features works without any setup. For judging
+Everything except the AI features works without any setup. For judging
 open answers, drafting questions from notes, reading documents and writing
 level-exam papers, the server needs either:
 
@@ -116,7 +116,7 @@ When you import vocabulary, Active Learn can look up part of speech, gender,
 infinitives and conjugated forms in an offline dictionary, so that
 "nage" is recognised as a form of "nager" and nouns get their articles. Without
 a dictionary it falls back to what the row itself says, ending rules and (for
-what is left) Claude. The app runs fine without one.
+what is left) an AI model. The app runs fine without one.
 
 The dictionaries are built from [kaikki.org](https://kaikki.org/), which
 publishes Wiktionary data as one JSONL file per language. They are large (the
@@ -165,7 +165,7 @@ npm run typecheck
 npm test
 ```
 
-The tests (Vitest) run against an in-memory database and never call Claude.
+The tests (Vitest) run against an in-memory database and never call an AI model.
 
 ## License
 
